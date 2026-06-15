@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Velvet & Rose — Luxury Salon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#0e0808;--surface:#160e0e;--border:#2a1e1e;--rose:#c8687a;--rose2:#e8909f;--text:#f5ede8;--muted:#7a6060;--soft:#b89898;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;background:rgba(14,8,8,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--text);text-decoration:none;letter-spacing:2px;}
+.logo span{color:var(--rose);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{color:var(--soft);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.5px;transition:color .2s;}
+.nav-links a:hover{color:var(--rose);}
+.nav-book{padding:10px 24px;border:1px solid var(--rose);color:var(--rose);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:all .2s;}
+.nav-book:hover{background:var(--rose);color:#fff;}
+
+/* HERO — full screen centered with overlay */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80') center/cover no-repeat;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,8,8,0.7),rgba(14,8,8,0.85));}
+.hero-content{position:relative;z-index:2;max-width:700px;padding:0 24px;}
+.hero-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--rose);margin-bottom:22px;font-weight:600;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,8vw,96px);font-weight:600;line-height:1.0;letter-spacing:-2px;margin-bottom:22px;}
+.hero h1 em{font-style:italic;color:var(--rose);}
+.hero p{font-size:16px;color:var(--soft);margin-bottom:40px;line-height:1.8;}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn-rose{padding:15px 34px;background:var(--rose);color:#fff;font-weight:600;font-size:13px;letter-spacing:.5px;text-decoration:none;border:none;cursor:pointer;transition:background .2s;}
+.btn-rose:hover{background:var(--rose2);}
+.btn-ghost{padding:15px 34px;border:1px solid rgba(255,255,255,0.25);color:var(--text);font-size:13px;font-weight:500;text-decoration:none;transition:all .2s;}
+.btn-ghost:hover{border-color:var(--rose);color:var(--rose);}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--rose),transparent);animation:sl 2s infinite;}
+@keyframes sl{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1}100%{opacity:0;transform:scaleY(1);transform-origin:top}}
+
+/* MARQUEE STRIP */
+.strip{padding:18px 0;background:var(--rose);overflow:hidden;white-space:nowrap;}
+.strip-inner{display:inline-flex;gap:0;animation:marquee 20s linear infinite;}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.strip-item{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:white;padding:0 32px;}
+.strip-sep{color:rgba(255,255,255,0.4);padding:0 8px;}
+
+section{padding:100px 6%;}
+.sec-eye{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin-bottom:12px;font-weight:600;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4vw,52px);font-weight:600;line-height:1.1;margin-bottom:18px;letter-spacing:-.5px;}
+.sec-sub{font-size:14px;color:var(--soft);line-height:1.8;max-width:460px;}
+
+/* ABOUT — horizontal split */
+.about-sec{background:var(--surface);display:grid;grid-template-columns:1fr 1fr;min-height:600px;}
+.about-img{position:relative;overflow:hidden;}
+.about-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.75);}
+.about-content{padding:80px 60px;display:flex;flex-direction:column;justify-content:center;}
+.about-quote{font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic;color:var(--rose);margin:24px 0;line-height:1.5;border-left:2px solid var(--rose);padding-left:20px;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px;padding-top:36px;border-top:1px solid var(--border);}
+.astat-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--rose);}
+.astat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+
+/* SERVICES — masonry-style grid */
+.svc-sec{background:var(--bg);}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;gap:1px;background:var(--border);margin-top:56px;}
+.svc-card{background:var(--surface);padding:36px 30px;position:relative;overflow:hidden;transition:background .25s;}
+.svc-card:hover{background:#1c1010;}
+.svc-card:nth-child(1){grid-column:span 2;}
+.svc-card:nth-child(5){grid-column:span 2;}
+.svc-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--border);position:absolute;top:16px;right:20px;line-height:1;}
+.svc-icon{font-size:28px;margin-bottom:18px;}
+.svc-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;margin-bottom:10px;}
+.svc-desc{font-size:13px;color:var(--soft);line-height:1.7;margin-bottom:14px;}
+.svc-price{font-size:12px;color:var(--rose);font-weight:600;letter-spacing:.5px;}
+
+/* GALLERY — full bleed asymmetric */
+.gallery-sec{background:var(--bg);padding:0 0 0 0;}
+.gallery-header{padding:80px 6% 48px;}
+.gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:300px 300px;gap:3px;}
+.gimg{overflow:hidden;}
+.gimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s;filter:brightness(.75);}
+.gimg:hover img{transform:scale(1.05);filter:brightness(.88);}
+.gimg:nth-child(1){grid-row:span 2;}
+
+/* BOOKING — full width dark form */
+.book-sec{background:var(--surface);border-top:1px solid var(--border);}
+.book-inner{max-width:860px;margin:0 auto;}
+.book-header{text-align:center;margin-bottom:52px;}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:0;}
+.fg.full{grid-column:span 2;}
+.fg label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600;}
+.fg input,.fg select,.fg textarea{background:#0a0606;border:1px solid var(--border);color:var(--text);padding:13px 16px;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border .2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--rose);}
+.fg textarea{height:80px;resize:none;}
+.fg select option{background:#0a0606;}
+.book-btn{width:100%;padding:16px;background:var(--rose);color:#fff;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s;margin-top:20px;}
+.book-btn:hover{background:var(--rose2);}
+
+/* REVIEWS — staggered cards */
+.rev-sec{background:var(--bg);}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px;}
+.rcard{border:1px solid var(--border);padding:32px;position:relative;transition:border-color .2s;}
+.rcard:nth-child(2){margin-top:40px;}
+.rcard:nth-child(3){margin-top:20px;}
+.rcard:hover{border-color:rgba(200,104,122,0.4);}
+.rcard::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:60px;color:var(--rose);opacity:.2;position:absolute;top:8px;left:18px;line-height:1;}
+.rstars{color:var(--rose);font-size:13px;margin-bottom:14px;}
+.rtext{font-size:13px;color:var(--soft);line-height:1.8;margin-bottom:20px;font-style:italic;}
+.rname{font-size:14px;font-weight:600;}
+.rloc{font-size:11px;color:var(--muted);}
+
+footer{background:var(--surface);border-top:1px solid var(--border);padding:60px 6% 30px;}
+.ft{display:grid;grid-template-columns:2.5fr 1fr 1fr;gap:60px;margin-bottom:48px;}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;letter-spacing:2px;margin-bottom:16px;}
+.flogo span{color:var(--rose);}
+.fdesc{font-size:13px;color:var(--muted);line-height:1.8;max-width:280px;}
+.ftitle{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:18px;font-weight:600;}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.flinks a{color:var(--soft);text-decoration:none;font-size:13px;transition:color .2s;}
+.flinks a:hover{color:var(--rose);}
+.fb{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.fb p{font-size:12px;color:var(--muted);}
+.fb a{color:var(--rose);text-decoration:none;font-size:12px;font-weight:600;}
+
+.notif{position:fixed;bottom:24px;right:24px;background:var(--surface);border:1px solid var(--rose);padding:18px 22px;max-width:300px;z-index:999;transform:translateY(120px);opacity:0;transition:all .4s;}
+.notif.show{transform:translateY(0);opacity:1;}
+.ntitle{font-size:13px;font-weight:700;color:var(--rose);margin-bottom:4px;}
+.nmsg{font-size:12px;color:var(--soft);}
+
+@media(max-width:900px){
+  .about-sec{grid-template-columns:1fr;}
+  .about-img{height:340px;}
+  .svc-grid{grid-template-columns:1fr;}
+  .svc-card:nth-child(1),.svc-card:nth-child(5){grid-column:span 1;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .gimg:nth-child(1){grid-row:span 1;}
+  .rev-grid{grid-template-columns:1fr;}
+  .rcard:nth-child(2),.rcard:nth-child(3){margin-top:0;}
+  .book-grid{grid-template-columns:1fr;}
+  .fg.full{grid-column:span 1;}
+  .ft{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Velvet <span>&</span> Rose</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#book">Book</a></li>
+  </ul>
+  <a href="#book" class="nav-book">Book Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Luxury Beauty Studio · Est. 2018</div>
+    <h1>Beauty<br>that speaks<br><em>for itself.</em></h1>
+    <p>A curated space where artistry meets indulgence. Expert stylists, premium products, and an experience you'll never forget.</p>
+    <div class="hero-btns">
+      <a href="#book" class="btn-rose">Book Appointment</a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item">Hair Styling</span><span class="strip-sep">✦</span>
+    <span class="strip-item">Bridal Packages</span><span class="strip-sep">✦</span>
+    <span class="strip-item">Spa & Facials</span><span class="strip-sep">✦</span>
+    <span class="strip-item">Nail Studio</span><span class="strip-sep">✦</span>
+    <span class="strip-item">Skin Treatments</span><span class="strip-sep">✦</span>
+    <span class="strip-item">Hair Colour</span><span class="strip-sep">✦</span>
+    <span class="strip-item">Hair Styling</span><span class="strip-sep">✦</span>
+    <span class="strip-item">Bridal Packages</span><span class="strip-sep">✦</span>
+    <span class="strip-item">Spa & Facials</span><span class="strip-sep">✦</span>
+    <span class="strip-item">Nail Studio</span><span class="strip-sep">✦</span>
+    <span class="strip-item">Skin Treatments</span><span class="strip-sep">✦</span>
+    <span class="strip-item">Hair Colour</span><span class="strip-sep">✦</span>
+  </div>
+</div>
+
+<section class="about-sec" id="about">
+  <div class="about-img"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80" alt="salon interior"/></div>
+  <div class="about-content">
+    <div class="sec-eye">Our Story</div>
+    <h2 class="sec-title">More than a<br>salon.</h2>
+    <p class="sec-sub">We believe beauty is a feeling, not just a look. Since 2018, Velvet & Rose has been a sanctuary for women who deserve the best.</p>
+    <blockquote class="about-quote">"Every client who walks in deserves to walk out feeling extraordinary."</blockquote>
+    <div class="about-stats">
+      <div><div class="astat-num">6+</div><div class="astat-label">Years of Excellence</div></div>
+      <div><div class="astat-num">2k+</div><div class="astat-label">Happy Clients</div></div>
+      <div><div class="astat-num">★4.9</div><div class="astat-label">Google Rating</div></div>
+      <div><div class="astat-num">12</div><div class="astat-label">Expert Stylists</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="svc-sec" id="services">
+  <div class="sec-eye">What We Offer</div>
+  <h2 class="sec-title">Our signature<br>services.</h2>
+  <div class="svc-grid">
+    <div class="svc-card"><div class="svc-num">01</div><div class="svc-icon">✂️</div><div class="svc-name">Hair Styling & Cuts</div><p class="svc-desc">Precision cuts, blowouts, and styling by senior stylists trained in the latest techniques. For every hair type and texture.</p><div class="svc-price">From PKR XXX</div></div>
+    <div class="svc-card"><div class="svc-num">02</div><div class="svc-icon">🎨</div><div class="svc-name">Hair Colour</div><p class="svc-desc">Balayage, highlights, ombre, and full colour transformations using premium products.</p><div class="svc-price">From PKR XXX</div></div>
+    <div class="svc-card"><div class="svc-num">03</div><div class="svc-icon">👰</div><div class="svc-name">Bridal Package</div><p class="svc-desc">Complete bridal hair and makeup — trial session, mehndi, nikah, and barat day all covered.</p><div class="svc-price">From PKR XXX</div></div>
+    <div class="svc-card"><div class="svc-num">04</div><div class="svc-icon">💆</div><div class="svc-name">Spa & Facials</div><p class="svc-desc">Rejuvenating facials and full body spa treatments to refresh your skin and calm your mind.</p><div class="svc-price">From PKR XXX</div></div>
+    <div class="svc-card"><div class="svc-num">05</div><div class="svc-icon">💅</div><div class="svc-name">Nail Studio</div><p class="svc-desc">Manicures, pedicures, gel polish, and nail art in a relaxing, dedicated nail lounge.</p><div class="svc-price">From PKR XXX</div></div>
+    <div class="svc-card"><div class="svc-num">06</div><div class="svc-icon">🌸</div><div class="svc-name">Skin Treatments</div><p class="svc-desc">Advanced skincare, threading, waxing, and derma treatments by certified specialists.</p><div class="svc-price">From PKR XXX</div></div>
+  </div>
+</section>
+
+<section class="gallery-sec" id="gallery">
+  <div class="gallery-header">
+    <div class="sec-eye">Our Work</div>
+    <h2 class="sec-title">The art of<br>transformation.</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gimg"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80" alt="salon"/></div>
+    <div class="gimg"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80" alt="makeup"/></div>
+    <div class="gimg"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=600&q=80" alt="hair"/></div>
+    <div class="gimg"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80" alt="styling"/></div>
+    <div class="gimg"><img src="https://images.unsplash.com/photo-1571290274554-6a2eaa771e5f?w=600&q=80" alt="spa"/></div>
+  </div>
+</section>
+
+<section class="book-sec" id="book">
+  <div class="book-inner">
+    <div class="book-header">
+      <div class="sec-eye">Appointments</div>
+      <h2 class="sec-title">Reserve your slot.</h2>
+      <p class="sec-sub" style="margin:0 auto;text-align:center;">📍 DHA Phase 6, Karachi &nbsp;·&nbsp; 🕐 Mon–Sat 10am–8pm, Sun 12pm–6pm &nbsp;·&nbsp; 📞 0330-2260175</p>
+    </div>
+    <div class="book-grid">
+      <div class="fg"><label>Full Name</label><input type="text" id="bName" placeholder="Your name"/></div>
+      <div class="fg"><label>Phone</label><input type="tel" id="bPhone" placeholder="+92 3XX XXXXXXX"/></div>
+      <div class="fg"><label>Date</label><input type="date" id="bDate"/></div>
+      <div class="fg"><label>Time</label><input type="time" id="bTime"/></div>
+      <div class="fg full"><label>Service</label>
+        <select id="bService">
+          <option>Hair Styling & Cuts</option>
+          <option>Hair Colour</option>
+          <option>Bridal Package</option>
+          <option>Spa & Facial</option>
+          <option>Nail Studio</option>
+          <option>Skin Treatment</option>
+        </select>
+      </div>
+      <div class="fg full"><label>Note (optional)</label><textarea id="bNote" placeholder="Any special requests or preferences..."></textarea></div>
+    </div>
+    <button class="book-btn" onclick="submitBook()">Confirm Booking</button>
+  </div>
+</section>
+
+<section class="rev-sec" id="reviews">
+  <div class="sec-eye">Reviews</div>
+  <h2 class="sec-title">Loved by clients.</h2>
+  <div class="rev-grid">
+    <div class="rcard"><div class="rstars">★★★★★</div><p class="rtext">The bridal package was absolutely stunning. Every guest at my wedding was asking who did my hair and makeup. Cannot recommend enough.</p><div class="rname">Aisha Farooq</div><div class="rloc">Karachi</div></div>
+    <div class="rcard"><div class="rstars">★★★★★</div><p class="rtext">Finally found a salon that actually listens. My balayage turned out exactly like the reference I showed. I'm completely obsessed.</p><div class="rname">Sara Malik</div><div class="rloc">Lahore</div></div>
+    <div class="rcard"><div class="rstars">★★★★★</div><p class="rtext">The spa experience here is world-class. The ambiance is so calming. I leave feeling completely renewed every single time.</p><div class="rname">Nadia Khan</div><div class="rloc">Dubai</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">
+    <div><div class="flogo">Velvet <span>&</span> Rose</div><p class="fdesc">A luxury beauty studio dedicated to making every client feel extraordinary. Open 6 days a week in DHA Karachi.</p></div>
+    <div><div class="ftitle">Services</div><ul class="flinks"><li><a href="#">Hair Styling</a></li><li><a href="#">Hair Colour</a></li><li><a href="#">Bridal</a></li><li><a href="#">Spa & Facials</a></li><li><a href="#">Nail Studio</a></li></ul></div>
+    <div><div class="ftitle">Contact</div><ul class="flinks"><li><a href="#">DHA Phase 6, Karachi</a></li><li><a href="#">Mon–Sat 10am–8pm</a></li><li><a href="tel:03302260175">0330-2260175</a></li><li><a href="https://wa.me/923302260175">WhatsApp Us</a></li></ul></div>
+  </div>
+  <div class="fb"><p>© 2025 Velvet & Rose. All rights reserved.</p><a href="https://nexabot16.github.io/portfolio" target="_blank">Built by Omar →</a></div>
+</footer>
+
+<div class="notif" id="notif"><div class="ntitle">✅ Booking Confirmed!</div><div class="nmsg" id="notifMsg">We'll confirm your appointment on WhatsApp shortly.</div></div>
+
+<script>
+function submitBook(){
+  const name=document.getElementById('bName').value.trim();
+  const phone=document.getElementById('bPhone').value.trim();
+  const date=document.getElementById('bDate').value;
+  const time=document.getElementById('bTime').value;
+  const service=document.getElementById('bService').value;
+  const note=document.getElementById('bNote').value.trim();
+  if(!name||!phone||!date||!time){alert('Please fill in all required fields.');return;}
+  const fd=new Date(date).toLocaleDateString('en-PK',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  let msg=`*New Booking — Velvet & Rose Salon*\n\n`;
+  msg+=`👤 *Name:* ${name}\n📞 *Phone:* ${phone}\n📅 *Date:* ${fd}\n⏰ *Time:* ${time}\n✂️ *Service:* ${service}\n`;
+  if(note) msg+=`📝 *Note:* ${note}\n`;
+  msg+=`\nKindly confirm my appointment. Thank you! 🙏`;
+  window.open(`https://wa.me/923302260175?text=${encodeURIComponent(msg)}`,'_blank');
+  document.getElementById('notifMsg').textContent=`Booking for ${name} on ${fd} — WhatsApp opening now.`;
+  const n=document.getElementById('notif');n.classList.add('show');setTimeout(()=>n.classList.remove('show'),5000);
+}
+</script>
+</body>
+</html>
