@@ -20,7 +20,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 6%;display:flex
 .nav-book{padding:10px 24px;border:1px solid var(--rose);color:var(--rose);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:all .2s;}
 .nav-book:hover{background:var(--rose);color:#fff;}
 
-/* HERO — full screen centered with overlay */
 .hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
 .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80') center/cover no-repeat;}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,8,8,0.7),rgba(14,8,8,0.85));}
@@ -38,7 +37,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 6%;display:flex
 .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--rose),transparent);animation:sl 2s infinite;}
 @keyframes sl{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1}100%{opacity:0;transform:scaleY(1);transform-origin:top}}
 
-/* MARQUEE STRIP */
 .strip{padding:18px 0;background:var(--rose);overflow:hidden;white-space:nowrap;}
 .strip-inner{display:inline-flex;gap:0;animation:marquee 20s linear infinite;}
 @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
@@ -50,7 +48,6 @@ section{padding:100px 6%;}
 .sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4vw,52px);font-weight:600;line-height:1.1;margin-bottom:18px;letter-spacing:-.5px;}
 .sec-sub{font-size:14px;color:var(--soft);line-height:1.8;max-width:460px;}
 
-/* ABOUT — horizontal split */
 .about-sec{background:var(--surface);display:grid;grid-template-columns:1fr 1fr;min-height:600px;}
 .about-img{position:relative;overflow:hidden;}
 .about-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.75);}
@@ -60,7 +57,6 @@ section{padding:100px 6%;}
 .astat-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--rose);}
 .astat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
 
-/* SERVICES — masonry-style grid */
 .svc-sec{background:var(--bg);}
 .svc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;gap:1px;background:var(--border);margin-top:56px;}
 .svc-card{background:var(--surface);padding:36px 30px;position:relative;overflow:hidden;transition:background .25s;}
@@ -73,7 +69,6 @@ section{padding:100px 6%;}
 .svc-desc{font-size:13px;color:var(--soft);line-height:1.7;margin-bottom:14px;}
 .svc-price{font-size:12px;color:var(--rose);font-weight:600;letter-spacing:.5px;}
 
-/* GALLERY — full bleed asymmetric */
 .gallery-sec{background:var(--bg);padding:0 0 0 0;}
 .gallery-header{padding:80px 6% 48px;}
 .gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:300px 300px;gap:3px;}
@@ -82,7 +77,6 @@ section{padding:100px 6%;}
 .gimg:hover img{transform:scale(1.05);filter:brightness(.88);}
 .gimg:nth-child(1){grid-row:span 2;}
 
-/* BOOKING — full width dark form */
 .book-sec{background:var(--surface);border-top:1px solid var(--border);}
 .book-inner{max-width:860px;margin:0 auto;}
 .book-header{text-align:center;margin-bottom:52px;}
@@ -97,7 +91,6 @@ section{padding:100px 6%;}
 .book-btn{width:100%;padding:16px;background:var(--rose);color:#fff;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s;margin-top:20px;}
 .book-btn:hover{background:var(--rose2);}
 
-/* REVIEWS — staggered cards */
 .rev-sec{background:var(--bg);}
 .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px;}
 .rcard{border:1px solid var(--border);padding:32px;position:relative;transition:border-color .2s;}
@@ -242,8 +235,8 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
     <div class="book-grid">
       <div class="fg"><label>Full Name</label><input type="text" id="bName" placeholder="Your name"/></div>
       <div class="fg"><label>Phone</label><input type="tel" id="bPhone" placeholder="+92 3XX XXXXXXX"/></div>
-      <div class="fg"><label>Date</label><input type="date" id="bDate"/></div>
-      <div class="fg"><label>Time</label><input type="time" id="bTime"/></div>
+      <div class="fg"><label>Date</label><select id="bDate"></select></div>
+      <div class="fg"><label>Time</label><select id="bTime"></select></div>
       <div class="fg full"><label>Service</label>
         <select id="bService">
           <option>Hair Styling & Cuts</option>
@@ -282,6 +275,36 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:60px
 <div class="notif" id="notif"><div class="ntitle">✅ Booking Confirmed!</div><div class="nmsg" id="notifMsg">We'll confirm your appointment on WhatsApp shortly.</div></div>
 
 <script>
+function generateTimeSlots(){
+  const slots=[];
+  for(let mins=10*60; mins<=20*60; mins+=30){ // 10 AM – 8 PM, matches salon hours
+    let h=Math.floor(mins/60);
+    const m=mins%60;
+    const ampm=h>=12?'PM':'AM';
+    let h12=h%12; if(h12===0) h12=12;
+    slots.push(`${h12}:${m===0?'00':m} ${ampm}`);
+  }
+  return slots;
+}
+
+function generateDateOptions(){
+  const opts=[];
+  const today=new Date();
+  for(let i=0;i<30;i++){
+    const d=new Date(today);
+    d.setDate(today.getDate()+i);
+    const iso=d.toISOString().split('T')[0];
+    const label=d.toLocaleDateString('en-PK',{weekday:'short',day:'numeric',month:'short'});
+    opts.push(`<option value="${iso}">${i===0?'Today — ':''}${label}</option>`);
+  }
+  return opts.join('');
+}
+
+function initForm(){
+  document.getElementById('bDate').innerHTML=generateDateOptions();
+  document.getElementById('bTime').innerHTML=generateTimeSlots().map(t=>`<option>${t}</option>`).join('');
+}
+
 function submitBook(){
   const name=document.getElementById('bName').value.trim();
   const phone=document.getElementById('bPhone').value.trim();
@@ -299,6 +322,8 @@ function submitBook(){
   document.getElementById('notifMsg').textContent=`Booking for ${name} on ${fd} — WhatsApp opening now.`;
   const n=document.getElementById('notif');n.classList.add('show');setTimeout(()=>n.classList.remove('show'),5000);
 }
+
+initForm();
 </script>
 </body>
 </html>
